@@ -1,0 +1,58 @@
+class Journalmangaer:
+    def __init__(self,filename="journal.txt"):   
+        self.filename = filename
+        
+    def addEntry(self, text):
+        with open(self.filename,"a") as file:
+            file.write(text)
+            print("Entry Added Successfully")
+    def viewEntry(self):
+        try:
+            with open(self.filename,"r") as file:
+                content = file.readlines()
+                for line in content:
+                    print(line)
+        except FileNotFoundError:
+            print("no journal entries found")
+    def searchentry(self):
+        search = input("enter a keyword to search")
+        with open("journal.txt","r") as file:
+            content = file.readline()
+        for line in enumerate(content):
+            if search in line :
+                print(line)
+    def deleteEntries(self):
+        with open(self.filename,"w")as file:
+            file.write("")
+            print(" all journal entries has deleted")
+ 
+                
+jm = Journalmangaer()
+
+while True:
+    print("Welcome To Personal General Manager!") 
+    print("Please Select an Option:\n")
+    print("1. Add a New Entry")
+    print("2. View All Entries")
+    print("3. Search For An Entry")
+    print("4. Delete All Entries")
+    print("5. Exit")
+    
+    choice =  int(input("User Input :"))
+    
+    if choice==1:
+        text = input("\nEnter Your General Entry: \n")
+        jm.addEntry(text)
+    elif choice==2:
+        print("your Journal Entries: ")
+        jm.viewEntry()
+    elif choice==3:
+        print("Matching Entries")
+        jm.searchentry()
+    elif choice==4:
+        jm.deleteEntries()
+    elif choice==5:
+        print("exit")
+        break
+    else:
+        print("programme completed")
